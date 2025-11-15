@@ -1,0 +1,34 @@
+============================================================
+CORRELATION ANALYSIS REPORT
+============================================================
+
+Total variables analyzed: 10
+Strong threshold: |r| >= 0.5
+Moderate threshold: |r| >= 0.3
+
+------------------------------------------------------------
+KEY CORRELATIONS
+------------------------------------------------------------
+
+STRONG CORRELATIONS:
+- Age and TotalWorkingYears have a strong positive correlation (0.68)
+- TotalWorkingYears and YearsAtCompany have a strong positive correlation (0.63)
+- TotalWorkingYears and MonthlyIncome have a strong positive correlation (0.77)
+- YearsAtCompany and YearsInCurrentRole have a strong positive correlation (0.76)
+- YearsAtCompany and YearsSinceLastPromotion have a strong positive correlation (0.62)
+- YearsAtCompany and MonthlyIncome have a strong positive correlation (0.51)
+- YearsInCurrentRole and YearsSinceLastPromotion have a strong positive correlation (0.55)
+
+MODERATE CORRELATIONS:
+- Age and YearsAtCompany have a moderate positive correlation (0.31)
+- Age and MonthlyIncome have a moderate positive correlation (0.50)
+- TotalWorkingYears and YearsInCurrentRole have a moderate positive correlation (0.46)
+- TotalWorkingYears and YearsSinceLastPromotion have a moderate positive correlation (0.40)
+- YearsInCurrentRole and MonthlyIncome have a moderate positive correlation (0.36)
+- YearsSinceLastPromotion and MonthlyIncome have a moderate positive correlation (0.34)
+
+------------------------------------------------------------
+Total correlations found: 13
+  - Strong: 7
+  - Moderate: 6
+============================================================
