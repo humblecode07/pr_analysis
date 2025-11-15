@@ -47,6 +47,25 @@ class DataCurator:
         print(f"📋 Numeric columns for correlation: {len(selected_columns)}")
 
         return df_corr
+    
+    def curate_for_descriptive(self):
+        """Prepare dataset for descriptive analysis."""
+        if self.df is None:
+            raise ValueError("Data not loaded yet. Call load_data() first.")
+        
+        selected_cols = ['Department', 'JobRole', 'Age', 'MonthlyIncome', 'Attrition']
+        available_cols = [col for col in selected_cols if col in self.df.columns]
+        
+        df_desc = self.df[available_cols].copy()
+        df_desc.dropna(inplace=True)
+        
+        output_path = os.path.join(self.output_folder, "description_dataset.csv")
+        os.makedirs(self.output_folder, exist_ok=True)
+        df_desc.to_csv(output_path, index=False)
+        
+        print(f"✅ Descriptive dataset saved to: {output_path}")
+        print(f"📊 Dataset shape: {df_desc.shape}")
+        return df_desc
 
     def curate_for_predictive(self):
         """Prepare dataset for predictive attrition analysis with feature engineering."""

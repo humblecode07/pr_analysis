@@ -227,57 +227,6 @@ class PredictiveAnalyzer:
             precision = tp / (tp + fp)
             print(f"   - Precision for 'Left' class: {precision:.1%} ({tp} correct out of {tp+fp} predictions)")
 
-    def plot_roc_and_pr_curves(self):
-        """Plot ROC and Precision-Recall curves to evaluate threshold choices."""
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
-        
-        # ROC Curve
-        fpr, tpr, thresholds_roc = roc_curve(self.y_test, self.y_proba)
-        roc_auc = roc_auc_score(self.y_test, self.y_proba)
-        
-        ax1.plot(fpr, tpr, label=f'XGBoost (AUC = {roc_auc:.3f})', linewidth=2, color='#2E86AB')
-        ax1.plot([0, 1], [0, 1], 'k--', label='Random Classifier', alpha=0.5)
-        ax1.set_xlabel('False Positive Rate', fontsize=11)
-        ax1.set_ylabel('True Positive Rate', fontsize=11)
-        ax1.set_title('ROC Curve', fontsize=12, fontweight='bold')
-        ax1.legend()
-        ax1.grid(alpha=0.3)
-        
-        # Precision-Recall Curve
-        precision, recall, thresholds_pr = precision_recall_curve(self.y_test, self.y_proba)
-        from sklearn.metrics import average_precision_score
-        pr_auc = average_precision_score(self.y_test, self.y_proba)
-        
-        ax2.plot(recall, precision, linewidth=2, color='#A23B72', label=f'PR-AUC = {pr_auc:.3f}')
-        ax2.set_xlabel('Recall (Sensitivity)', fontsize=11)
-        ax2.set_ylabel('Precision', fontsize=11)
-        ax2.set_title('Precision-Recall Curve ⭐', fontsize=12, fontweight='bold')
-        ax2.legend()
-        ax2.grid(alpha=0.3)
-        
-        # Add baseline (proportion of positive class)
-        baseline = (self.y_test == 1).sum() / len(self.y_test)
-        ax2.axhline(y=baseline, color='k', linestyle='--', alpha=0.5, label=f'Baseline ({baseline:.2f})')
-        ax2.legend()
-        
-        plt.tight_layout()
-        output_path = os.path.join(self.output_folder, "roc_pr_curves_xgb.png")
-        plt.savefig(output_path, dpi=300)
-        plt.close()
-        print(f"✅ ROC and PR curves saved to: {output_path}")
-        
-        # Find optimal threshold (maximizing F1)
-        f1_scores = 2 * (precision[:-1] * recall[:-1]) / (precision[:-1] + recall[:-1] + 1e-10)
-        optimal_idx = np.argmax(f1_scores)
-        optimal_threshold = thresholds_pr[optimal_idx]
-        print(f"💡 Suggested optimal threshold: {optimal_threshold:.3f} (maximizes F1 score: {f1_scores[optimal_idx]:.3f})")
-        
-        # Also find threshold for 80% recall
-        recall_80_idx = np.where(recall[:-1] >= 0.8)[0]
-        if len(recall_80_idx) > 0:
-            threshold_80 = thresholds_pr[recall_80_idx[0]]
-            print(f"💡 Threshold for 80% recall: {threshold_80:.3f} (catches more leavers, more false alarms)")
-
     def show_feature_importance(self):
         """Display which factors predict turnover using XGBoost's feature importance."""
         # Get feature importance (using gain, which is better than weight)
